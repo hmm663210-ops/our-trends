@@ -118,10 +118,11 @@
     </div>
        <p class="footer-note">Don't forget, Light will love you forever, to the moon and back 🌙👑💜</p>
     <div style="margin-top:22px; display:flex; justify-content:center; gap:40px; flex-wrap:wrap; direction:ltr;">
-      <div><p style="font-size:0.85rem; margin-bottom:6px;">Signature by Light 👑</p>
-      <img id="sig-light" src="https://hmm663210-ops.github.io/myprincess-birthday/signature.png" crossorigin="anonymous" style="height:65px; margin:auto;"></div>
-      <div><p style="font-size:0.85rem; margin-bottom:6px;">Signature by My Princess 💜</p>
-      <img id="sig-princess" src="https://hmm663210-ops.github.io/myprincess-birthday/princess-signature.png.png" crossorigin="anonymous" style="height:65px; margin:auto;"></div>
+      <div><p style="font-size:0.85rem; margin-bottom:6px;">Signature by Princess's Chick 🐥</p>
+      <img id="sig-light" src="https://github.io" crossorigin="anonymous" style="height:65px; margin:auto;"></div>
+      <div><p style="font-size:0.85rem; margin-bottom:6px;">Signature by My Princess 👑💜</p>
+      <img id="sig-princess" src="https://github.io" crossorigin="anonymous" style="height:85px; margin:auto;"></div>
+
     </div></div>
 
   <div class="zoom-modal" id="zoomModal" onclick="this.style.display='none'"><img id="zoomImg" src=""></div>
@@ -149,5 +150,6 @@
       const s = Object.assign(document.createElement("span"), { innerText: ["💜","✨","🐼","🩷"][Math.random()*4|0], style: `position:fixed;left:${e.clientX}px;top:${e.clientY}px;font-size:20px;pointer-events:none;z-index:99999;transition:1s` });
       document.body.appendChild(s); setTimeout(() => { s.style.transform = "translateY(-50px)"; s.style.opacity = 0; }, 20); setTimeout(() => s.remove(), 1000);
     });
-    ['sig-light','sig-princess'].forEach(id => { const el = document.getElementById(id); if(el) el.style.cssText += "filter: invert(1) grayscale(1) contrast(400%); mix-blend-mode: screen;"; });
+      ['sig-light','sig-princess'].forEach(id => { const im = document.getElementById(id); if(!im) return; im.onload = () => { const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = im.naturalWidth; c.height = im.naturalHeight; x.drawImage(im,0,0); const d = x.getImageData(0,0,c.width,c.height); for(let i=0;i<d.data.length;i+=4){ const b=(d.data[i]+d.data[i+1]+d.data[i+2])/3; if(b>140) d.data[i+3]=0; else { d.data[i]=d.data[i+1]=d.data[i+2]=255; d.data[i+3]=255; } } x.putImageData(d,0,0); im.onload=null; im.src=c.toDataURL(); }; if(im.complete) im.onload(); });
+
 </script></body></html>
