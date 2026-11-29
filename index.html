@@ -149,5 +149,5 @@
       const s = Object.assign(document.createElement("span"), { innerText: ["💜","✨","🐼","🩷"][Math.random()*4|0], style: `position:fixed;left:${e.clientX}px;top:${e.clientY}px;font-size:20px;pointer-events:none;z-index:99999;transition:1s` });
       document.body.appendChild(s); setTimeout(() => { s.style.transform = "translateY(-50px)"; s.style.opacity = 0; }, 20); setTimeout(() => s.remove(), 1000);
     });
-    ['sig-light','sig-princess'].forEach(id => { const el = document.getElementById(id); if(el) el.style.cssText += "filter: invert(1) grayscale(1) contrast(200%); mix-blend-mode: screen;"; });
+    ['sig-light','sig-princess'].forEach(id => { const el = document.getElementById(id); if(el) el.style.cssText += "filter: invert(1) grayscale(1) contrast(400%); mix-blend-mode: screen;"; });
 </script></body></html>
