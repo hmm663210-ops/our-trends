@@ -116,13 +116,14 @@
       <div style="font-size:2.8rem;">👑🔒✨</div>
       <div style="font-family:'Poppins',sans-serif; color:#ffd6e7; margin-top:8px;">Coming Soon... 💜</div>
     </div>
-    <p class="footer-note">Don't forget, Light will love you forever, to the moon and back 🌙👑💜</p>
+       <p class="footer-note">Don't forget, Light will love you forever, to the moon and back 🌙👑💜</p>
     <div style="margin-top:22px; display:flex; justify-content:center; gap:40px; flex-wrap:wrap; direction:ltr;">
       <div><p style="font-size:0.85rem; margin-bottom:6px;">Signature by Light 👑</p>
-      <img id="sig-light" src="https://hmm663210-ops.github.io/myprincess-birthday/sig-light" crossorigin="anonymous" style="height:65px; margin:auto;"></div>
+      <img id="sig-light" src="https://hmm663210-ops.github.io/myprincess-birthday/signature.png" crossorigin="anonymous" style="height:65px; margin:auto;"></div>
       <div><p style="font-size:0.85rem; margin-bottom:6px;">Signature by My Princess 💜</p>
-      <img id="sig-princess" src="https://hmm663210-ops.github.io/myprincess-birthday/sig-princess" crossorigin="anonymous" style="height:65px; margin:auto;"></div>
+      <img id="sig-princess" src="https://hmm663210-ops.github.io/myprincess-birthday/princess-signature.png.png" crossorigin="anonymous" style="height:65px; margin:auto;"></div>
     </div></div>
+
   <div class="zoom-modal" id="zoomModal" onclick="this.style.display='none'"><img id="zoomImg" src=""></div>
   <script>
     function unlockPage() {
@@ -148,5 +149,5 @@
       const s = Object.assign(document.createElement("span"), { innerText: ["💜","✨","🐼","🩷"][Math.random()*4|0], style: `position:fixed;left:${e.clientX}px;top:${e.clientY}px;font-size:20px;pointer-events:none;z-index:99999;transition:1s` });
       document.body.appendChild(s); setTimeout(() => { s.style.transform = "translateY(-50px)"; s.style.opacity = 0; }, 20); setTimeout(() => s.remove(), 1000);
     });
-    ['sig-light','sig-princess'].forEach(id => { const el = document.getElementById(id); if(el) el.style.filter = "brightness(0) invert(1)"; });
-  </script></body></html>
+    ['sig-light','sig-princess'].forEach(id => { const el = document.getElementById(id); if(el) el.style.cssText += "filter: invert(1) grayscale(1) contrast(200%); mix-blend-mode: screen;"; });
+</script></body></html>
