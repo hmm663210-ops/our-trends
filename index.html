@@ -7,6 +7,9 @@
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
+    html, body {
+      overflow-x: hidden;
+    }
     body {
       background-color: #7c6ba8;
       background-image: linear-gradient(90deg, rgba(255,255,255,.07) 50%, transparent 50%), linear-gradient(rgba(255,255,255,.07) 50%, transparent 50%);
@@ -14,7 +17,6 @@
       min-height: 100vh;
       padding: 20px 15px 50px;
       color: #fff;
-      overflow-x: hidden;
       position: relative;
     }
     #confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 99998; }
@@ -37,7 +39,8 @@
     .insta-frame { background: #fff; padding: 12px 12px 18px; border-radius: 6px; box-shadow: 0 8px 20px rgba(0,0,0,0.22); color: #4a3b6e; text-align: center; position: relative; transition: 0.3s; }
     .insta-frame:hover { transform: scale(1.03) rotate(-1deg); }
     .insta-frame img { width: 100%; height: auto; border-radius: 4px; cursor: pointer; display: block; }
-    .cute-pin { position: absolute; top: -15px; right: 12px; font-size: 1.8rem; }
+    .insta-frame video { width: 100%; height: auto; border-radius: 4px; display: block; background: #000; }
+    .cute-pin { position: absolute; top: -15px; right: 12px; font-size: 1.8rem; z-index: 2; }
     .date-tag { margin-top: 10px; font-family: 'Poppins', sans-serif; font-weight: 700; color: #ff4d8d; direction: ltr; }
     .note-tag { font-size: 0.92rem; font-weight: 700; color: #5e4b8b; margin-top: 3px; }
     .zoom-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); align-items: center; justify-content: center; z-index: 9999; padding: 20px; }
@@ -46,8 +49,8 @@
   </style>
 </head>
 <body>
-<body>
   <canvas id="confetti-canvas"></canvas>
+
   <div id="lock-screen">
     <div class="lock-box">
       <div style="font-size:3rem; margin-bottom:10px;">👑🔒</div>
@@ -57,21 +60,26 @@
       <p style="margin-top:12px; font-size:0.85rem; color:#ffd6e7; cursor:pointer;" onclick="document.getElementById('clue').style.display='block'">هل نسيتي كلمة السر..؟ 🤔</p>
       <p id="clue" style="display:none; margin-top:8px; font-size:0.88rem;">تلميح: هو تاريخ ميلاد أمزز شخص فالكون 🐼💜</p>
       <p id="err-notice">الباسوورد غلط يروحي، حاولي مرة ثانية! 🐼💔</p>
-    </div></div>
+    </div>
+  </div>
+
   <div class="bg-hearts">
     <span class="fly-icon" style="top:10%; left:10%; font-size:24px;">💜</span>
     <span class="fly-icon" style="top:25%; right:12%; font-size:26px;">🐼</span>
     <span class="fly-icon" style="bottom:15%; right:14%; font-size:24px;">✨</span>
   </div>
+
   <div class="page-card">
-    <a href="https://hmm663210-ops.github.io/myprincess-birthday/" class="home-link">🔙 العودة لصفحة عيد الميلاد 👑</a>
+    <a href="https://github.io" class="home-link">🔙 العودة لصفحة عيد الميلاد 👑</a>
     <h1>تطقيماتنا وترنداتنا 🐼✨</h1>
     <p class="sub-txt">كل ذكرى، تطقيمة، وترند جمعنا سوا في مكان واحد 💜🔒</p>
+
     <div class="tabs-row">
       <a href="#sec-matching" class="tab-pill">1. تطقيماتنا 🐼💜</a>
       <a href="#sec-trends" class="tab-pill">2. ترنداتنا 🎬🔥</a>
       <a href="#sec-coming" class="tab-pill">3. Coming Soon ✨</a>
     </div>
+
     <div class="panel-box" id="sec-matching">
       <h2 style="color:#ffd6e7; margin-bottom:6px;">قسم تطقيماتنا 🐼💜</h2>
       <p style="font-size:0.9rem; margin-bottom:16px;">أحلى التطقيمات والأطقم اللي طقّمناها سوا ✨</p>
@@ -93,63 +101,128 @@
           <img src="match3.jpg" onclick="openZoom('match3.jpg')" alt="تطقيمة 3">
           <div class="date-tag">28 / 11 / 2026 ✨</div>
           <div class="note-tag">أحلى ذكرى لنا 💜</div>
-        </div></div></div>
+        </div>
+      </div>
+    </div>
     <div class="panel-box" id="sec-trends">
       <h2 style="color:#ffd6e7; margin-bottom:6px;">قسم ترنداتنا 🎬🔥</h2>
       <p style="font-size:0.9rem; margin-bottom:16px;">كل ترند سويناه سوا وطلع أحلى معك 💜</p>
       <div class="pink-grid">
         <div class="insta-frame">
           <span class="cute-pin">🎬🔥</span>
-          <img src="trend1.jpg" onclick="openZoom('trend1.jpg')" alt="ترند 1">
+          <video controls playsinline preload="metadata">
+            <source src="VID_20261202_103520_728.mp4" type="video/mp4">
+            متصفحك لا يدعم تشغيل الفيديو.
+          </video>
           <div class="date-tag">🔥 الترند الأول</div>
           <div class="note-tag">أقوى ترند سويناه ✨</div>
         </div>
         <div class="insta-frame">
           <span class="cute-pin">🎥💜</span>
-          <img src="trend2.jpg" onclick="openZoom('trend2.jpg')" alt="ترند 2">
+          <video controls playsinline preload="metadata">
+            <source src="VID_20261202_103706_928.mp4" type="video/mp4">
+            متصفحك لا يدعم تشغيل الفيديو.
+          </video>
           <div class="date-tag">🔥 الترند الثاني</div>
           <div class="note-tag">ترند لايت وأميرته 👑</div>
-        </div></div></div>
+        </div>
+        <div class="insta-frame">
+          <span class="cute-pin">✨🐼</span>
+          <video controls playsinline preload="metadata">
+            <source src="VID_20261202_103726_184.mp4" type="video/mp4">
+            متصفحك لا يدعم تشغيل الفيديو.
+          </video>
+          <div class="date-tag">🔥 الترند الثالث</div>
+          <div class="note-tag">أحلى ترند معك 💜</div>
+        </div>
+      </div>
+    </div>
+
     <div class="panel-box" id="sec-coming">
       <h2 style="color:#ffd6e7; direction:ltr;">Coming Soon ✨⏳</h2>
       <p style="font-size:0.9rem; margin:8px 0 18px;">أشياء حلوة ومفاجآت جاية بالطريق لنا سوا 🐼💜</p>
       <div style="font-size:2.8rem;">👑🔒✨</div>
       <div style="font-family:'Poppins',sans-serif; color:#ffd6e7; margin-top:8px;">Coming Soon... 💜</div>
     </div>
-       <p class="footer-note">Don't forget, Light will love you forever, to the moon and back 🌙👑💜</p>
+
+    <p class="footer-note">Don't forget, Light will love you forever, to the moon and back 🌙👑💜</p>
     <div style="margin-top:22px; display:flex; justify-content:center; gap:40px; flex-wrap:wrap; direction:ltr;">
-          <div><p style="font-size:0.85rem; margin-bottom:6px;">Signature by Princess's Chick 🐥</p>
-      <img id="sig-light" src="https://hmm663210-ops.github.io/myprincess-birthday/signature.png" style="height:65px; margin:auto; filter: invert(1) brightness(1.5); mix-blend-mode: screen;"></div>
-      <div><p style="font-size:0.85rem; margin-bottom:6px;">Signature by My Princess 👑💜</p>
-      <img id="sig-princess" src="https://hmm663210-ops.github.io/myprincess-birthday/princess-signature.png.png" style="height:85px; margin:auto; filter: invert(1) brightness(1.5); mix-blend-mode: screen;"></div>
-
-
-    </div></div>
+      <div>
+        <p style="font-size:0.85rem; margin-bottom:6px;">Signature by Princess's Chick 🐥</p>
+        <img id="sig-light" src="https://github.io" style="height:65px; margin:auto; filter: invert(1) brightness(1.5); mix-blend-mode: screen;">
+      </div>
+      <div>
+        <p style="font-size:0.85rem; margin-bottom:6px;">Signature by My Princess 👑💜</p>
+        <img id="sig-princess" src="https://github.io" style="height:85px; margin:auto; filter: invert(1) brightness(1.5); mix-blend-mode: screen;">
+      </div>
+    </div>
+  </div>
 
   <div class="zoom-modal" id="zoomModal" onclick="this.style.display='none'"><img id="zoomImg" src=""></div>
+
   <script>
     function unlockPage() {
       const v = document.getElementById("pwd-box").value.trim();
-      if (v === "632007" || v === "362007") { document.getElementById("lock-screen").style.display = "none"; popConfetti(); }
-      else { document.getElementById("err-notice").style.display = "block"; }
+      if (v === "632007" || v === "362007") {
+        document.getElementById("lock-screen").style.display = "none";
+        popConfetti();
+      } else {
+        document.getElementById("err-notice").style.display = "block";
+      }
     }
-    function openZoom(s) { document.getElementById('zoomImg').src = s; document.getElementById('zoomModal').style.display = 'flex'; }
+
+    function openZoom(s) {
+      document.getElementById('zoomImg').src = s;
+      document.getElementById('zoomModal').style.display = 'flex';
+    }
+
     const cv = document.getElementById("confetti-canvas"), cx = cv.getContext("2d");
     let pts = [], run = false;
+
     function popConfetti() {
-      cv.width = innerWidth; cv.height = innerHeight;
-      for (let i = 0; i < 70; i++) pts.push({ x: cv.width/2, y: cv.height/2, vx: (Math.random()-0.5)*16, vy: (Math.random()-0.7)*16, c: ['#ff6b9d','#ffd6e7','#ffd700','#fff'][i%4], a: 1 });
-      if (!run) { run = true; requestAnimationFrame(stepC); }
+      cv.width = innerWidth;
+      cv.height = innerHeight;
+      for (let i = 0; i < 70; i++) {
+        pts.push({
+          x: cv.width / 2,
+          y: cv.height / 2,
+          vx: (Math.random() - 0.5) * 16,
+          vy: (Math.random() - 0.7) * 16,
+          c: ['#ff6b9d', '#ffd6e7', '#ffd700', '#fff'][i % 4],
+          a: 1
+        });
+      }
+      if (!run) {
+        run = true;
+        requestAnimationFrame(stepC);
+      }
     }
+
     function stepC() {
-      cx.clearRect(0,0,cv.width,cv.height);
-      pts = pts.filter(p => (p.x+=p.vx, p.y+=p.vy, p.vy+=0.4, p.a-=0.015, cx.globalAlpha=Math.max(0,p.a), cx.fillStyle=p.c, cx.fillRect(p.x,p.y,7,7), p.a>0));
+      cx.clearRect(0, 0, cv.width, cv.height);
+      pts = pts.filter(p => (
+        p.x += p.vx,
+        p.y += p.vy,
+        p.vy += 0.4,
+        p.a -= 0.015,
+        cx.globalAlpha = Math.max(0, p.a),
+        cx.fillStyle = p.c,
+        cx.fillRect(p.x, p.y, 7, 7),
+        p.a > 0
+      ));
       pts.length ? requestAnimationFrame(stepC) : run = false;
     }
+
     document.addEventListener("click", e => {
-      if (e.target.closest('img, a, button, #lock-screen')) return;
-      const s = Object.assign(document.createElement("span"), { innerText: ["💜","✨","🐼","🩷"][Math.random()*4|0], style: `position:fixed;left:${e.clientX}px;top:${e.clientY}px;font-size:20px;pointer-events:none;z-index:99999;transition:1s` });
-      document.body.appendChild(s); setTimeout(() => { s.style.transform = "translateY(-50px)"; s.style.opacity = 0; }, 20); setTimeout(() => s.remove(), 1000);
+      if (e.target.closest('img, video, a, button, #lock-screen')) return;
+      const s = Object.assign(document.createElement("span"), {
+        innerText: ["💜", "✨", "🐼", "🩷"][Math.random() * 4 | 0],
+        style: `position:fixed;left:${e.clientX}px;top:${e.clientY}px;font-size:20px;pointer-events:none;z-index:99999;transition:1s`
+      });
+      document.body.appendChild(s);
+      setTimeout(() => { s.style.transform = "translateY(-50px)"; s.style.opacity = 0; }, 20);
+      setTimeout(() => s.remove(), 1000);
     });
-    
-</script></body></html>
+  </script>
+</body>
+</html>
